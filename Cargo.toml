@@ -1,0 +1,18 @@
+[package]
+name = "niri-snow"
+version = "0.1.0"
+edition = "2021"
+description = "Animated falling-snow wallpaper (wlr-layer-shell background) for niri and other Wayland compositors"
+license = "MIT"
+
+[dependencies]
+# calloop и xkbcommon не нужны: приложению не нужны ни ввод, ни доп. event loop.
+smithay-client-toolkit = { version = "0.19", default-features = false }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
